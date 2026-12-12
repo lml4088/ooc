@@ -83,7 +83,7 @@ footer{padding:26px max(6vw,calc((100vw - 1320px)/2));border-top:1px solid rgba(
 .roster-leader .leader-card .member-info h3,.roster-members .member-info h3{font-size:22px;margin:12px 0}
 .roster-leader .leader-card .member-info p,.roster-members .member-info p{font-size:12px;line-height:1.9}
 .leader-duties{margin-top:11px;padding-top:9px;border-top:1px solid #d8c9a7}
-.leader-intro>small{display:block;font:8px Cinzel,serif;letter-spacing:.18em;color:#a91b2e;margin:1px 0 5px}
+.leader-intro>small,.member-intro>small{display:block;font:8px Cinzel,serif;letter-spacing:.18em;color:#a91b2e;margin:1px 0 5px}
 .leader-intro p{margin:0!important}
 .leader-duties>small{display:block;font:8px Cinzel,serif;letter-spacing:.18em;color:#a91b2e}
 .leader-duties p{margin:5px 0 0!important}

@@ -15,21 +15,63 @@
   <meta property="og:url" content="https://ooc3.com/">
   <link rel="canonical" href="https://ooc3.com/">
   <title>OOC — 盟约骑士团组织</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const preferenceKey = 'ooc-opening-animation';
+      const sessionKey = 'ooc-opening-seen';
+      let enabled = true;
+      let seen = Boolean(window.__oocOpeningSeen);
+      try { enabled = window.localStorage.getItem(preferenceKey) !== 'off'; }
+      catch (_) {
+        try { enabled = window.sessionStorage.getItem(`${preferenceKey}-fallback`) !== 'off'; }
+        catch (_) {}
+      }
+      try { seen = seen || window.sessionStorage.getItem(sessionKey) === '1'; }
+      catch (_) {}
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (enabled && !seen && !reduced) {
+        try { window.sessionStorage.setItem(sessionKey, '1'); }
+        catch (_) {}
+        window.__oocOpeningSeen = true;
+        root.classList.add('opening-running');
+      }
+    })();
+  </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"ORDER OF THE COVENANT","alternateName":["OOC","盟约骑士团组织"],"url":"https://ooc3.com/","logo":"https://ooc3.com/logo.jpg","description":"盟约骑士团组织官方网站，分享组织动态、成员介绍、组织理念与组织公约。","inLanguage":"zh-CN"}
   </script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="refinements.css">
+  <link rel="stylesheet" href="opening-demo.css">
 </head>
 <body>
+  <div class="opening-screen" role="region" aria-label="OOC 开屏动画">
+    <svg class="opening-reveal-veil" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+      <defs><mask id="opening-reveal-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" style="mask-type:luminance"><rect class="opening-mask-base" x="0" y="0" fill="white"></rect><circle class="opening-reveal-hole" cx="0" cy="0" r="0" fill="black"></circle></mask></defs>
+      <rect class="opening-veil-fill" x="0" y="0" fill="#080809" mask="url(#opening-reveal-mask)"></rect>
+    </svg>
+    <canvas class="opening-particles" aria-hidden="true"></canvas>
+    <div class="opening-lockup">
+      <div class="opening-emblem-wrap">
+        <img class="opening-emblem" src="logo-emblem.png" alt="">
+      </div>
+      <div class="opening-wordmark"><span>ORDER OF THE COVENANT</span><b>盟约骑士团组织</b><small>以盟约为誓 · 以信念同行</small></div>
+    </div>
+  </div>
   <header class="topbar">
     <span class="scroll-progress" aria-hidden="true"></span>
-    <a class="brand" href="#home" aria-label="OOC 首页"><img src="logo.jpg" alt="OOC 盟约骑士团组织 Logo"><span>OOC</span></a>
-    <nav aria-label="主导航"><a href="#about">关于我们</a><a href="#roster">组织成员</a><a href="#journal">组织动态</a><a href="#values">组织理念</a><a href="covenant.html">组织公约</a><a class="nav-cta" href="#contact">加入我们 <span>↗</span></a></nav>
+    <a class="brand" href="#home" aria-label="OOC 首页"><img src="logo-emblem.png" alt="OOC 盟约骑士团组织 Logo"><span>OOC</span></a>
+    <nav aria-label="主导航"><a href="#about">关于我们</a><a href="#roster">组织成员</a><a href="#journal">组织动态</a><a href="#values">组织理念</a><a href="covenant.html">组织公约</a><button class="nav-cta settings-trigger" id="settings-trigger" type="button" aria-expanded="false" aria-controls="settings-panel">设置 <span>⚙</span></button></nav>
+    <div class="settings-panel" id="settings-panel" role="dialog" aria-labelledby="settings-title" hidden>
+      <div class="settings-head"><div><small>OOC / PREFERENCES</small><h2 id="settings-title">网站设置</h2></div><button class="settings-close" type="button" aria-label="关闭设置">×</button></div>
+      <div class="settings-item"><div class="settings-copy"><strong>开屏动画</strong><small>每个浏览标签页只播放一次。</small><small>关闭后，此设备后续访问时不再播放。</small></div><label class="settings-switch"><input id="opening-enabled" type="checkbox" role="switch" aria-label="开启开屏动画"><span class="settings-track" aria-hidden="true"><i></i></span></label></div>
+      <p class="settings-status" id="settings-status" aria-live="polite"></p>
+    </div>
   </header>
   <main id="home">
     <section class="hero">
-      <div class="hero-art" aria-hidden="true"></div>
+      <div class="hero-art" aria-hidden="true"><img class="hero-emblem" src="logo-emblem.png" alt=""></div>
       <div class="hero-copy"><p class="eyebrow"><i></i> ORDER OF THE COVENANT <i></i></p>
         <h1>以盟约为誓，<br><em>以信念同行。</em></h1>
         <p class="intro">我们是盟约骑士团组织。因共同的信念而相聚，在彼此守望与行动中，书写属于我们的篇章。</p>
@@ -40,7 +82,7 @@
     </section>
     <section class="ticker" aria-label="组织名称"><span>ORDER OF THE COVENANT</span><b>✦</b><span>盟约骑士团组织</span><b>✦</b><span>OOC</span><b>✦</b><span>ORDER OF THE COVENANT</span></section>
     <section class="about section" id="about"><div class="section-kicker">01 / ABOUT OOC</div><div class="about-grid"><h2>一个名字，<br>一份共同的<span>盟约。</span></h2><div><p class="body-large">ORDER OF THE COVENANT<br><strong>盟约骑士团组织 · OOC</strong></p><p class="muted">我们相信，真正的力量来自彼此信任、共同承担与持续行动。OOC 是一个因共同目标而连接的组织，也是一群愿意并肩前行的人。</p><a class="under-link" href="#values">了解我们的理念 <span>↗</span></a></div></div></section>
-    <section class="roster section" id="roster"><div class="section-kicker">02 / THE ORDER</div><div class="section-head"><div><h2>组织成员 <span>·</span></h2><p class="muted">因盟约相聚，因同行而坚定。</p></div></div><div class="roster-leader"><div class="roster-card leader-card"><div class="portrait-placeholder leader-portrait"><img src="leader-lang.jpg" alt="团长朗的头像"></div><div class="member-info"><small>团长 · LEADER</small><h3>朗</h3><div class="leader-intro"><small>介绍 · INTRODUCTION</small><p>YouTube 优秀创作者<br>Linux 忠实用户<br>网安学习者<br>健身爱好者<br>钢琴爱好者<br>嘉豪</p></div><div class="leader-duties"><small>职责 · DUTIES</small><p>网站搭建<br>网站设计<br>信息收集</p></div></div></div></div><div class="roster-divider"><span>盟约同行 · THE COVENANT</span></div><div class="roster-members"><article class="roster-card"><div class="portrait-placeholder member-portrait"><img src="member-le.jpg" alt="团员乐的头像"></div><div class="member-info"><small>团员 · MEMBER</small><h3>乐</h3><p>团员简介待补。</p></div></article><article class="roster-card"><div class="portrait-placeholder member-portrait"><img src="member-zha.jpg" alt="团员猹的头像"></div><div class="member-info"><small>团员 · MEMBER</small><h3>猹</h3><p>团员简介待补。</p></div></article></div></section>
+    <section class="roster section" id="roster"><div class="section-kicker">02 / THE ORDER</div><div class="section-head"><div><h2>组织成员 <span>·</span></h2><p class="muted">因盟约相聚，因同行而坚定。</p></div></div><div class="roster-leader"><div class="roster-card leader-card"><div class="portrait-placeholder leader-portrait"><img src="leader-lang.jpg" alt="团长朗的头像"></div><div class="member-info"><small>团长 · LEADER</small><h3>朗</h3><div class="leader-intro"><small>介绍 · INTRODUCTION</small><p>重庆市梁平中学高2028届学生<br>YouTube 优秀创作者<br>Linux 忠实用户<br>网安学习者<br>健身爱好者<br>钢琴爱好者</p></div><div class="leader-duties"><small>职责 · DUTIES</small><p>网站搭建<br>网站设计<br>信息收集</p></div></div></div></div><div class="roster-divider"><span>盟约同行 · THE COVENANT</span></div><div class="roster-members"><article class="roster-card"><div class="portrait-placeholder member-portrait"><img src="member-le.jpg" alt="团员乐的头像"></div><div class="member-info"><small>团员 · MEMBER</small><h3>乐</h3><div class="member-intro"><small>介绍 · INTRODUCTION</small><p>重庆市梁平中学高2028届学生<br>团员简介待补。</p></div></div></article><article class="roster-card"><div class="portrait-placeholder member-portrait"><img src="member-zha.jpg" alt="团员猹的头像"></div><div class="member-info"><small>团员 · MEMBER</small><h3>猹</h3><div class="member-intro"><small>介绍 · INTRODUCTION</small><p>重庆市梁平中学高2027届学生<br>团员简介待补。</p></div></div></article></div></section>
     <section class="journal section" id="journal"><div class="section-head"><div><div class="section-kicker">03 / THE JOURNAL</div><h2>组织动态 <span>·</span></h2></div><a class="under-link" href="#contact">全部文章 <span>↗</span></a></div><div class="filters"><button class="active">全部动态 <small>03</small></button><button>组织公告</button><button>活动记录</button><button>成员故事</button></div>
       <div class="articles">
         <article class="feature-card"><div class="card-visual visual-red"><span class="visual-symbol">✳</span><span class="visual-caption">OOC · FIELD NOTES</span></div><div class="article-meta">组织公告 <i>·</i> 2026.12.12 <span>置顶</span></div><h3>盟约骑士团组织官方网站正式启程</h3><p>欢迎来到 OOC 的线上据点。这里将记录我们的组织动态、共同理念与每一个值得珍藏的时刻。</p><a href="#contact" aria-label="阅读文章">阅读文章 <span>↗</span></a></article>
@@ -52,6 +94,181 @@
     <section class="contact section" id="contact"><div class="section-kicker">04 / STAY CONNECTED</div><h2>盟约仍在书写。<br><span>下一页，与你有关。</span></h2><p>想了解组织、参与活动，或与我们建立联系？欢迎与 OOC 对话。</p><a class="button primary" href="mailto:hello@ooc.example">联系 OOC <span>↗</span></a><small>请将示例邮箱替换为组织正式联络方式</small></section>
   </main>
   <footer><a class="footer-brand" href="#home">OOC <span>ORDER OF THE COVENANT</span></a><span>盟约骑士团组织</span><span>© 2026 OOC · ALL RIGHTS RESERVED</span><a href="#home">返回顶部 ↑</a></footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      if (!root.classList.contains('opening-running')) return;
+
+      const screen = document.querySelector('.opening-screen');
+      const wrap = document.querySelector('.opening-emblem-wrap');
+      const emblem = document.querySelector('.opening-emblem');
+      const target = document.querySelector('.hero-emblem');
+
+      const wait = (ms) => new Promise(resolve => window.setTimeout(resolve, ms));
+      const animate = (element, frames, options) => {
+        if (!element || typeof element.animate !== 'function') return wait(options.duration);
+        return element.animate(frames, options).finished.catch(() => {});
+      };
+
+      async function playOpening() {
+        if (!screen || !wrap || !emblem || !target) {
+          root.classList.remove('opening-running');
+          return;
+        }
+
+        await (emblem.decode ? emblem.decode().catch(() => {}) : wait(80));
+        await new Promise(requestAnimationFrame);
+
+        const reveal = animate(emblem,
+          [
+            { clipPath: 'inset(100% 0 0 0)', opacity: 0 },
+            { clipPath: 'inset(0 0 0 0)', opacity: 1 }
+          ],
+          { duration: 1180, delay: 160, easing: 'cubic-bezier(.22,.74,.18,1)', fill: 'forwards' }
+        );
+        const arrival = animate(wrap,
+          [
+            { opacity: 0, transform: 'translate(-50%, -50%) scale(.88)' },
+            { opacity: 1, transform: 'translate(-50%, -50%) scale(1)' }
+          ],
+          { duration: 760, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'forwards' }
+        );
+        await Promise.all([reveal, arrival]);
+        screen.classList.add('opening-identified');
+        await wait(1600);
+        screen.classList.add('opening-flight');
+        const from = wrap.getBoundingClientRect();
+        const to = target.getBoundingClientRect();
+        screen.appendChild(wrap);
+        Object.assign(wrap.style, {
+          position: 'fixed', left: `${from.left}px`, top: `${from.top}px`,
+          width: `${from.width}px`, height: `${from.height}px`, transform: 'none', transformOrigin: 'top left', zIndex: '10001'
+        });
+        await new Promise(requestAnimationFrame);
+
+        const dx = to.left - from.left;
+        const dy = to.top - from.top;
+        const sx = to.width / from.width;
+        const sy = to.height / from.height;
+        await animate(wrap,
+          [
+            { transform: 'translate3d(0,0,0) scale(1)' },
+            { transform: `translate3d(${dx}px,${dy}px,0) scale(${sx},${sy})` }
+          ],
+          { duration: 1280, easing: 'cubic-bezier(.76,0,.18,1)', fill: 'forwards' }
+        );
+
+        const veil = screen.querySelector('.opening-reveal-veil');
+        const mask = document.getElementById('opening-reveal-mask');
+        const maskBase = screen.querySelector('.opening-mask-base');
+        const veilFill = screen.querySelector('.opening-veil-fill');
+        const hole = screen.querySelector('.opening-reveal-hole');
+        const canvas = screen.querySelector('.opening-particles');
+        const context = canvas.getContext('2d');
+        const viewportWidth = document.documentElement.clientWidth;
+        const viewportHeight = document.documentElement.clientHeight;
+        const centerX = to.left + to.width / 2;
+        const centerY = to.top + to.height / 2;
+        veil.setAttribute('viewBox', `0 0 ${viewportWidth} ${viewportHeight}`);
+        mask.setAttribute('x', '0');
+        mask.setAttribute('y', '0');
+        mask.setAttribute('width', viewportWidth);
+        mask.setAttribute('height', viewportHeight);
+        [maskBase, veilFill].forEach(rect => {
+          rect.setAttribute('width', viewportWidth);
+          rect.setAttribute('height', viewportHeight);
+        });
+        hole.setAttribute('cx', centerX);
+        hole.setAttribute('cy', centerY);
+        hole.setAttribute('r', '0');
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, window.innerWidth < 760 ? .8 : 1);
+        canvas.width = Math.round(viewportWidth * pixelRatio);
+        canvas.height = Math.round(viewportHeight * pixelRatio);
+        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+        screen.classList.add('opening-unveil');
+        await new Promise(requestAnimationFrame);
+
+        const revealRadius = Math.hypot(
+          Math.max(centerX, viewportWidth - centerX),
+          Math.max(centerY, viewportHeight - centerY)
+        ) + 12;
+        await new Promise(resolve => {
+          let startTime;
+          let lastTime;
+          const particles = [];
+          const colors = ['#e5d4ad', '#c9b27f'];
+          let emissionRemainder = 0;
+          const revealFrame = timestamp => {
+            if (startTime === undefined) startTime = timestamp;
+            const elapsed = timestamp - startTime;
+            const progress = Math.min(1, elapsed / 2500);
+            const eased = progress < .5
+              ? 4 * progress * progress * progress
+              : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+            const waveRadius = revealRadius * eased;
+            hole.setAttribute('r', String(waveRadius));
+
+            const delta = lastTime === undefined ? 16.67 : Math.min(40, timestamp - lastTime);
+            lastTime = timestamp;
+            context.clearRect(0, 0, viewportWidth, viewportHeight);
+            if (elapsed < 2100) {
+              emissionRemainder += delta * .028;
+              while (emissionRemainder >= 1) {
+                emissionRemainder -= 1;
+                const angle = Math.random() * Math.PI * 2;
+                const radius = Math.max(0, waveRadius + (Math.random() - .5) * 8);
+                const radialSpeed = 7 + Math.random() * 10;
+                const tangentSpeed = (Math.random() - .5) * 4;
+                const cosine = Math.cos(angle);
+                const sine = Math.sin(angle);
+                particles.push({
+                  x: centerX + cosine * radius,
+                  y: centerY + sine * radius,
+                  vx: cosine * radialSpeed - sine * tangentSpeed,
+                  vy: sine * radialSpeed + cosine * tangentSpeed,
+                  age: 0,
+                  life: 130 + Math.random() * 90,
+                  size: .55 + Math.random() * .4,
+                  opacity: .22 + Math.random() * .2,
+                  color: colors[Math.floor(Math.random() * colors.length)]
+                });
+              }
+            }
+
+            context.globalCompositeOperation = 'source-over';
+            for (let index = particles.length - 1; index >= 0; index -= 1) {
+              const particle = particles[index];
+              particle.age += delta;
+              particle.x += particle.vx * delta / 1000;
+              particle.y += particle.vy * delta / 1000;
+              const life = Math.max(0, 1 - particle.age / particle.life);
+              if (life <= 0) {
+                particles.splice(index, 1);
+                continue;
+              }
+              context.globalAlpha = life * particle.opacity;
+              context.fillStyle = particle.color;
+              context.beginPath();
+              context.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+              context.fill();
+            }
+            context.globalAlpha = 1;
+            context.globalCompositeOperation = 'source-over';
+            if (progress < 1) window.requestAnimationFrame(revealFrame);
+            else resolve();
+          };
+          window.requestAnimationFrame(revealFrame);
+        });
+        root.classList.remove('opening-running');
+        screen.remove();
+      }
+
+      playOpening().catch(() => {
+        root.classList.remove('opening-running');
+        screen?.remove();
+      });
+    })();
+  </script>
   <script>
     (() => {
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -88,6 +305,61 @@
         });
       }, { threshold: 0.1, rootMargin: '0px 0px -7% 0px' });
       items.forEach(item => observer.observe(item));
+    })();
+  </script>
+  <script>
+    (() => {
+      const preferenceKey = 'ooc-opening-animation';
+      const trigger = document.getElementById('settings-trigger');
+      const panel = document.getElementById('settings-panel');
+      const closeButton = panel.querySelector('.settings-close');
+      const toggle = document.getElementById('opening-enabled');
+      const status = document.getElementById('settings-status');
+
+      const readPreference = () => {
+        try { return window.localStorage.getItem(preferenceKey) !== 'off'; }
+        catch (_) {
+          try { return window.sessionStorage.getItem(`${preferenceKey}-fallback`) !== 'off'; }
+          catch (_) { return true; }
+        }
+      };
+      const savePreference = enabled => {
+        try { window.localStorage.setItem(preferenceKey, enabled ? 'on' : 'off'); }
+        catch (_) {
+          try { window.sessionStorage.setItem(`${preferenceKey}-fallback`, enabled ? 'on' : 'off'); }
+          catch (_) {}
+        }
+      };
+      const setOpen = open => {
+        panel.hidden = !open;
+        trigger.setAttribute('aria-expanded', String(open));
+        if (open) toggle.focus();
+      };
+
+      toggle.checked = readPreference();
+      status.textContent = toggle.checked
+        ? '已开启：本标签页只播放一次。'
+        : '已关闭：之后访问也不再播放。';
+      trigger.addEventListener('click', () => setOpen(panel.hidden));
+      closeButton.addEventListener('click', () => {
+        setOpen(false);
+        trigger.focus();
+      });
+      toggle.addEventListener('change', () => {
+        savePreference(toggle.checked);
+        status.textContent = toggle.checked
+          ? '已开启：每个标签页首次进入时播放一次。'
+          : '已关闭：下次访问时不再播放开屏动画。';
+      });
+      document.addEventListener('pointerdown', event => {
+        if (!panel.hidden && !panel.contains(event.target) && !trigger.contains(event.target)) setOpen(false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !panel.hidden) {
+          setOpen(false);
+          trigger.focus();
+        }
+      });
     })();
   </script>
 </body>
