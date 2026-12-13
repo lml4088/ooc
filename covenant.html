@@ -43,13 +43,39 @@
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
     @media(max-width:760px){.covenant-main{padding:64px 7vw;background:linear-gradient(180deg,#111011 0,#111011 300px,#f3f0e9 300px)}.covenant-heading{margin-bottom:28px}.charter{padding:30px 22px}.charter li{grid-template-columns:1fr;gap:5px;padding:22px 0}.charter li>span{padding-top:0}.charter h2{font-size:19px}.charter p{font-size:13px}}
   .back-home-top{margin:0 0 30px;padding:11px 15px;border:1px solid rgba(220,190,119,.42);color:#ead59e;background:rgba(255,255,255,.035);transition:background .2s,border-color .2s}.back-home-top:hover{background:rgba(255,255,255,.09);border-color:#d4b45e}
+    .settings-trigger{appearance:none;font:inherit;line-height:1;background:transparent;color:#fff;cursor:pointer}
+    .settings-trigger span{margin-left:7px;font-size:12px;color:#c9a962}
+    .settings-panel[hidden]{display:none!important}
+    .settings-panel{position:absolute;top:calc(100% + 10px);right:max(6vw,calc((100vw - 1320px)/2));z-index:60;width:min(360px,calc(100vw - 32px));padding:22px 23px 18px;background:rgba(20,19,18,.98);border:1px solid rgba(210,179,107,.32);box-shadow:0 18px 60px rgba(0,0,0,.48);backdrop-filter:blur(18px);color:#eeeae2;text-align:left}
+    .settings-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding-bottom:17px;border-bottom:1px solid rgba(255,255,255,.1)}
+    .settings-head small{font:8px Cinzel,Georgia,serif;letter-spacing:.22em;color:#c9a962}
+    .settings-head h2{margin:7px 0 0;font-size:18px;font-weight:500;letter-spacing:.08em;color:#f2eee6}
+    .settings-close{width:30px;height:30px;border:1px solid rgba(255,255,255,.13);background:transparent;color:#c9c2b7;font-size:21px;line-height:1;cursor:pointer}
+    .settings-item{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 0 15px}
+    .settings-copy{display:flex;flex-direction:column;gap:7px;min-width:0}
+    .settings-copy strong{font-size:13px;font-weight:500;letter-spacing:.04em;color:#f3efe8}
+    .settings-copy small{font-size:10px;line-height:1.65;color:#a9a39a}
+    .settings-switch{position:relative;flex:none;width:42px;height:24px;cursor:pointer}
+    .settings-switch input{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+    .settings-track{position:absolute;inset:0;border:1px solid #605a53;border-radius:20px;background:#343230;transition:background .25s,border-color .25s}
+    .settings-track i{position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#c5beb2;transition:transform .25s cubic-bezier(.2,.7,.2,1),background .25s}
+    .settings-switch input:checked+.settings-track{border-color:#c9a65b;background:#8d1b2c}
+    .settings-switch input:checked+.settings-track i{transform:translateX(18px);background:#fff1c9}
+    .settings-switch input:focus-visible+.settings-track{outline:2px solid #efd48f;outline-offset:3px}
+    .settings-status{min-height:16px;margin:0;color:#c9a962;font-size:10px;line-height:1.6}
+    @media(max-width:760px){.settings-panel{right:5vw;width:min(340px,90vw);padding:19px 18px 15px}}
 </style>
 </head>
 <body id="top">
   <header class="topbar">
     <span class="scroll-progress" aria-hidden="true"></span>
     <a class="brand" href="index.html#home" aria-label="OOC 首页"><img src="logo.jpg" alt=""><span>OOC</span></a>
-    <nav aria-label="主导航"><a href="index.html#about">关于我们</a><a href="index.html#roster">组织成员</a><a href="index.html#journal">组织动态</a><a href="index.html#values">组织理念</a><a class="covenant-nav-current" aria-current="page" href="covenant.html">组织公约</a><a class="nav-cta" href="index.html#contact">加入我们 <span>↗</span></a></nav>
+    <nav aria-label="主导航"><a href="index.html#about">关于我们</a><a href="index.html#roster">组织成员</a><a href="index.html#journal">组织动态</a><a href="index.html#values">组织理念</a><a class="covenant-nav-current" aria-current="page" href="covenant.html">组织公约</a><button class="nav-cta settings-trigger" id="settings-trigger" type="button" aria-expanded="false" aria-controls="settings-panel">设置 <span>⚙</span></button></nav>
+    <div class="settings-panel" id="settings-panel" role="dialog" aria-labelledby="settings-title" hidden>
+      <div class="settings-head"><div><small>OOC / PREFERENCES</small><h2 id="settings-title">网站设置</h2></div><button class="settings-close" type="button" aria-label="关闭设置">×</button></div>
+      <div class="settings-item"><div class="settings-copy"><strong>开屏动画</strong><small>每个浏览标签页只播放一次。</small><small>关闭后，此设备后续访问时不再播放。</small></div><label class="settings-switch"><input id="opening-enabled" type="checkbox" role="switch" aria-label="开启开屏动画"><span class="settings-track" aria-hidden="true"><i></i></span></label></div>
+      <p class="settings-status" id="settings-status" aria-live="polite"></p>
+    </div>
   </header>
   <main class="covenant-main">
     <a class="back-home back-home-top" href="index.html#home"><span>←</span> 返回首页</a>
@@ -86,6 +112,59 @@
         if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
       }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
       rows.forEach(row => observer.observe(row));
+    })();
+  </script>
+  <script>
+    (() => {
+      const preferenceKey = 'ooc-opening-animation';
+      const trigger = document.getElementById('settings-trigger');
+      const panel = document.getElementById('settings-panel');
+      const closeButton = panel.querySelector('.settings-close');
+      const toggle = document.getElementById('opening-enabled');
+      const status = document.getElementById('settings-status');
+      const readPreference = () => {
+        try { return window.localStorage.getItem(preferenceKey) !== 'off'; }
+        catch (_) {
+          try { return window.sessionStorage.getItem(`${preferenceKey}-fallback`) !== 'off'; }
+          catch (_) { return true; }
+        }
+      };
+      const savePreference = enabled => {
+        try { window.localStorage.setItem(preferenceKey, enabled ? 'on' : 'off'); }
+        catch (_) {
+          try { window.sessionStorage.setItem(`${preferenceKey}-fallback`, enabled ? 'on' : 'off'); }
+          catch (_) {}
+        }
+      };
+      const setOpen = open => {
+        panel.hidden = !open;
+        trigger.setAttribute('aria-expanded', String(open));
+        if (open) toggle.focus();
+      };
+      toggle.checked = readPreference();
+      status.textContent = toggle.checked
+        ? '已开启：本标签页只播放一次。'
+        : '已关闭：之后访问也不再播放。';
+      trigger.addEventListener('click', () => setOpen(panel.hidden));
+      closeButton.addEventListener('click', () => {
+        setOpen(false);
+        trigger.focus();
+      });
+      toggle.addEventListener('change', () => {
+        savePreference(toggle.checked);
+        status.textContent = toggle.checked
+          ? '已开启：每个标签页首次进入时播放一次。'
+          : '已关闭：下次访问时不再播放开屏动画。';
+      });
+      document.addEventListener('pointerdown', event => {
+        if (!panel.hidden && !panel.contains(event.target) && !trigger.contains(event.target)) setOpen(false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !panel.hidden) {
+          setOpen(false);
+          trigger.focus();
+        }
+      });
     })();
   </script>
 </body>
