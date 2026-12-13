@@ -87,6 +87,9 @@ footer{padding:26px max(6vw,calc((100vw - 1320px)/2));border-top:1px solid rgba(
 .leader-intro p{margin:0!important}
 .leader-duties>small{display:block;font:8px Cinzel,serif;letter-spacing:.18em;color:#a91b2e}
 .leader-duties p{margin:5px 0 0!important}
+.member-duties{margin-top:11px;padding-top:9px;border-top:1px solid #d8c9a7}
+.member-duties>small{display:block;font:8px Cinzel,serif;letter-spacing:.18em;color:#a91b2e}
+.member-duties p{margin:5px 0 0!important}
 @media(max-width:760px){
  .roster-leader .leader-card,.roster-members .roster-card{width:100%;max-width:520px;height:380px;min-height:380px;grid-template-columns:38% 62%}
  .roster-leader .leader-card .portrait-placeholder,.roster-members .portrait-placeholder{width:clamp(100px,30vw,138px);height:clamp(100px,30vw,138px);max-width:calc(100% - 12px)}
