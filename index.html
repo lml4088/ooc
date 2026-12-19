@@ -599,7 +599,19 @@
         }
       });
     })();
-  </script>
+  </script><script>
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    const styles = document.createElement('style');
+    styles.textContent = '.hero-art.ooc-animation-offscreen, .roster-card.ooc-animation-offscreen::after, .portrait-placeholder.ooc-animation-offscreen::after { animation-play-state: paused !important; }';
+    document.head.appendChild(styles);
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) entry.target.classList.toggle('ooc-animation-offscreen', !entry.isIntersecting);
+    }, {rootMargin: '160px 0px'});
+    document.querySelectorAll('.hero-art, .roster-card, .roster-leader .leader-card .portrait-placeholder, .roster-members .portrait-placeholder').forEach(item => observer.observe(item));
+  })();
+</script>
+
 </body>
 </html>
 
