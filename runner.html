@@ -51,6 +51,114 @@
     @media(max-width:760px){.settings-panel{right:5vw;width:min(340px,90vw);padding:19px 18px 15px}}
 </style>
 <link rel="stylesheet" href="runner.css"><script src="runner.js" defer></script>
+  <style>
+    html.ooc-navigating::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 72%;
+      background: #c49a50;
+      box-shadow: 0 0 10px #c49a50;
+      z-index: 2147483647;
+      pointer-events: none;
+      animation: ooc-nav-progress 8s ease-out forwards;
+    }
+    @keyframes ooc-nav-progress {
+      from { width: 12%; }
+      to { width: 94%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html.ooc-navigating::before { animation: none; width: 72%; }
+    }
+  </style>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const prefetched = new Set();
+      const targets = ['index.html', 'covenant.html', 'runner.html'];
+      let preview, hoverTimer, resetTimer;
+      const constrained = () => {
+        const c = navigator.connection;
+        return Boolean(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || '')));
+      };
+      const destination = anchor => {
+        if (!anchor || anchor.hasAttribute('download') ||
+            (anchor.target && anchor.target !== '_self')) return null;
+        const raw = anchor.getAttribute('href') || '';
+        if (!raw || raw.startsWith('#')) return null;
+        const url = new URL(raw, document.baseURI);
+        if (url.origin !== location.origin ||
+            !targets.some(name => url.pathname.endsWith('/' + name))) return null;
+        return url;
+      };
+      const prefetch = url => {
+        if (constrained()) return;
+        const key = url.href.split('#')[0];
+        if (prefetched.has(key)) return;
+        prefetched.add(key);
+        const link = document.createElement('link');
+        link.rel = 'prefetch';
+        link.href = key;
+        document.head.appendChild(link);
+      };
+      const prepare = url => {
+        prefetch(url);
+        if (constrained() || !window.HTMLScriptElement ||
+            !HTMLScriptElement.supports?.('speculationrules') ||
+            !/\/(runner|covenant)\.html$/.test(url.pathname)) return;
+        const key = url.href.split('#')[0];
+        if (preview?.dataset.url === key) return;
+        preview?.remove();
+        preview = document.createElement('script');
+        preview.type = 'speculationrules';
+        preview.dataset.url = key;
+        preview.textContent = JSON.stringify({
+          prerender: [{source: 'list', urls: [key]}]
+        });
+        document.head.appendChild(preview);
+      };
+      document.addEventListener('pointerover', event => {
+        if (event.pointerType === 'touch') return;
+        const url = destination(event.target.closest?.('a'));
+        clearTimeout(hoverTimer);
+        if (url) hoverTimer = setTimeout(() => prepare(url), 150);
+      }, {passive: true});
+      document.addEventListener('focusin', event => {
+        const url = destination(event.target.closest?.('a'));
+        if (url) prepare(url);
+      });
+      document.addEventListener('touchstart', event => {
+        const url = destination(event.target.closest?.('a'));
+        if (url) prefetch(url);
+      }, {passive: true});
+      document.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+            event.ctrlKey || event.shiftKey || event.altKey) return;
+        const url = destination(event.target.closest?.('a'));
+        if (!url) return;
+        document.querySelector('#promo-video')?.pause();
+        root.classList.add('ooc-navigating');
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => root.classList.remove('ooc-navigating'), 12000);
+      });
+      window.addEventListener('pageshow', () => {
+        root.classList.remove('ooc-navigating');
+        clearTimeout(resetTimer);
+      });
+      const warmPages = () => {
+        for (const name of targets) {
+          const url = new URL(name, document.baseURI);
+          if (url.pathname !== location.pathname) prefetch(url);
+        }
+      };
+      window.addEventListener('load', () => {
+        if ('requestIdleCallback' in window) requestIdleCallback(warmPages, {timeout: 5000});
+        else setTimeout(warmPages, 1500);
+      }, {once: true});
+    })();
+  </script>
 </head><body id="top">
 <header class="topbar">
     <span class="scroll-progress" aria-hidden="true"></span>
@@ -133,3 +241,4 @@
       });
     })();
   </script></body></html>
+
