@@ -78,7 +78,7 @@
       const root = document.documentElement;
       const prefetched = new Set();
       const targets = ['index.html', 'covenant.html', 'runner.html'];
-      let preview, hoverTimer, resetTimer;
+      let preview, hoverTimer, resetTimer, hoverKey;
       const constrained = () => {
         const c = navigator.connection;
         return Boolean(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || '')));
@@ -122,6 +122,9 @@
       document.addEventListener('pointerover', event => {
         if (event.pointerType === 'touch') return;
         const url = destination(event.target.closest?.('a'));
+        const key = url?.href;
+        if (key === hoverKey) return;
+        hoverKey = key;
         clearTimeout(hoverTimer);
         if (url) hoverTimer = setTimeout(() => prepare(url), 150);
       }, {passive: true});
@@ -153,10 +156,15 @@
           if (url.pathname !== location.pathname) prefetch(url);
         }
       };
-      window.addEventListener('load', () => {
+      const scheduleWarmPages = () => {
+        if (document.prerendering) {
+          document.addEventListener('prerenderingchange', scheduleWarmPages, {once: true});
+          return;
+        }
         if ('requestIdleCallback' in window) requestIdleCallback(warmPages, {timeout: 5000});
         else setTimeout(warmPages, 1500);
-      }, {once: true});
+      };
+      window.addEventListener('load', scheduleWarmPages, {once: true});
     })();
   </script>
 </head><body id="top">
@@ -241,4 +249,5 @@
       });
     })();
   </script></body></html>
+
 

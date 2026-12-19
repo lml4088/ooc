@@ -92,7 +92,7 @@
       const root = document.documentElement;
       const prefetched = new Set();
       const targets = ['index.html', 'covenant.html', 'runner.html'];
-      let preview, hoverTimer, resetTimer;
+      let preview, hoverTimer, resetTimer, hoverKey;
       const constrained = () => {
         const c = navigator.connection;
         return Boolean(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || '')));
@@ -136,6 +136,9 @@
       document.addEventListener('pointerover', event => {
         if (event.pointerType === 'touch') return;
         const url = destination(event.target.closest?.('a'));
+        const key = url?.href;
+        if (key === hoverKey) return;
+        hoverKey = key;
         clearTimeout(hoverTimer);
         if (url) hoverTimer = setTimeout(() => prepare(url), 150);
       }, {passive: true});
@@ -167,10 +170,15 @@
           if (url.pathname !== location.pathname) prefetch(url);
         }
       };
-      window.addEventListener('load', () => {
+      const scheduleWarmPages = () => {
+        if (document.prerendering) {
+          document.addEventListener('prerenderingchange', scheduleWarmPages, {once: true});
+          return;
+        }
         if ('requestIdleCallback' in window) requestIdleCallback(warmPages, {timeout: 5000});
         else setTimeout(warmPages, 1500);
-      }, {once: true});
+      };
+      window.addEventListener('load', scheduleWarmPages, {once: true});
     })();
   </script>
 </head>
@@ -203,16 +211,27 @@
   <script>
     (() => {
       const progress = document.querySelector('.scroll-progress');
-      let queued = false;
+      let queued = false, max = 0, lastAmount = -1;
       const updateProgress = () => {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        progress.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+        const amount = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        if (amount !== lastAmount) {
+          progress.style.transform = `scaleX(${amount})`;
+          lastAmount = amount;
+        }
         queued = false;
+      };
+      const measureProgress = () => {
+        max = document.documentElement.scrollHeight - window.innerHeight;
+        updateProgress();
       };
       window.addEventListener('scroll', () => {
         if (!queued) { queued = true; requestAnimationFrame(updateProgress); }
       }, { passive: true });
-      updateProgress();
+      window.addEventListener('resize', measureProgress, {passive: true});
+      window.addEventListener('load', measureProgress, {once: true});
+      window.addEventListener('pageshow', measureProgress);
+      if ('ResizeObserver' in window) new ResizeObserver(measureProgress).observe(document.body);
+      measureProgress();
       if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
       document.body.classList.add('motion-ready');
       const rows = document.querySelectorAll('.charter li');
@@ -277,5 +296,6 @@
   </script>
 </body>
 </html>
+
 
 

@@ -95,7 +95,7 @@
       const root = document.documentElement;
       const prefetched = new Set();
       const targets = ['index.html', 'covenant.html', 'runner.html'];
-      let preview, hoverTimer, resetTimer;
+      let preview, hoverTimer, resetTimer, hoverKey;
       const constrained = () => {
         const c = navigator.connection;
         return Boolean(c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || '')));
@@ -139,6 +139,9 @@
       document.addEventListener('pointerover', event => {
         if (event.pointerType === 'touch') return;
         const url = destination(event.target.closest?.('a'));
+        const key = url?.href;
+        if (key === hoverKey) return;
+        hoverKey = key;
         clearTimeout(hoverTimer);
         if (url) hoverTimer = setTimeout(() => prepare(url), 150);
       }, {passive: true});
@@ -170,10 +173,15 @@
           if (url.pathname !== location.pathname) prefetch(url);
         }
       };
-      window.addEventListener('load', () => {
+      const scheduleWarmPages = () => {
+        if (document.prerendering) {
+          document.addEventListener('prerenderingchange', scheduleWarmPages, {once: true});
+          return;
+        }
         if ('requestIdleCallback' in window) requestIdleCallback(warmPages, {timeout: 5000});
         else setTimeout(warmPages, 1500);
-      }, {once: true});
+      };
+      window.addEventListener('load', scheduleWarmPages, {once: true});
     })();
   </script>
 </head>
@@ -395,7 +403,7 @@
       </video>
       <div class="promo-shade" aria-hidden="true"></div>
       <div class="promo-leader">
-        <img src="leader-lang.jpg" alt="团长朗的头像">
+        <img loading="lazy" decoding="async" src="leader-lang.jpg" alt="团长朗的头像">
         <div><div class="promo-kicker">OOC / LEADER</div><h2 id="promo-heading">团长 · 朗</h2><p>负责网站搭建、网站设计与信息收集。</p></div>
       </div>
       <div class="promo-title"><div class="promo-kicker">OOC / ORGANIZATION FILM</div><h3>组织宣传片</h3><p>走近盟约骑士团组织。</p></div>
@@ -476,10 +484,10 @@
       })();
     </script>
 
-    <section class="roster section" id="roster"><div class="section-kicker">02 / THE ORDER</div><div class="section-head"><div><h2>组织成员 <span>·</span></h2><p class="muted">因盟约相聚，因同行而坚定。</p></div></div><div class="roster-leader"><div class="roster-card leader-card"><div class="portrait-placeholder leader-portrait"><img src="leader-lang.jpg" alt="团长朗的头像"></div><div class="member-info"><small>团长 · LEADER</small><h3>朗</h3><div class="leader-intro"><small>介绍 · INTRODUCTION</small><p>重庆市梁平中学高2028届学生<br>YouTube 优秀创作者<br>Linux 忠实用户<br>网安学习者<br>健身爱好者<br>钢琴爱好者</p></div><div class="leader-duties"><small>职责 · DUTIES</small><p>网站搭建<br>网站设计<br>信息收集</p></div></div></div></div><div class="roster-divider"><span>盟约同行 · THE COVENANT</span></div><div class="roster-members"><article class="roster-card"><div class="portrait-placeholder member-portrait"><img src="member-le.jpg" alt="团员乐的头像"></div><div class="member-info"><small>团员 · MEMBER</small><h3>乐</h3><div class="member-intro"><small>介绍 · INTRODUCTION</small><p>重庆市梁平中学高2028届学生<br>独断万古的荒天帝<br>九龙拉棺的归客<br>镇压宇宙的叶天帝<br>莫欺少年的逆袭者<br>万火臣服的炎帝</p></div><div class="member-duties"><small>职责 · DUTIES</small><p>爆金币</p></div></div></article><article class="roster-card"><div class="portrait-placeholder member-portrait"><img src="member-zha.jpg" alt="团员猹的头像"></div><div class="member-info"><small>团员 · MEMBER</small><h3>猹</h3><div class="member-intro"><small>介绍 · INTRODUCTION</small><p>重庆市梁平中学高2027届学生<br>灰雾之上的神秘主宰<br>执掌好运的黄黑之王<br>以炼道成尊的魔修<br>人族的第十一位尊者<br>大荒走出的少年</p></div><div class="member-duties"><small>职责 · DUTIES</small><p>爆金币</p></div></div></article></div></section>
+    <section class="roster section" id="roster"><div class="section-kicker">02 / THE ORDER</div><div class="section-head"><div><h2>组织成员 <span>·</span></h2><p class="muted">因盟约相聚，因同行而坚定。</p></div></div><div class="roster-leader"><div class="roster-card leader-card"><div class="portrait-placeholder leader-portrait"><img loading="lazy" decoding="async" src="leader-lang.jpg" alt="团长朗的头像"></div><div class="member-info"><small>团长 · LEADER</small><h3>朗</h3><div class="leader-intro"><small>介绍 · INTRODUCTION</small><p>重庆市梁平中学高2028届学生<br>YouTube 优秀创作者<br>Linux 忠实用户<br>网安学习者<br>健身爱好者<br>钢琴爱好者</p></div><div class="leader-duties"><small>职责 · DUTIES</small><p>网站搭建<br>网站设计<br>信息收集</p></div></div></div></div><div class="roster-divider"><span>盟约同行 · THE COVENANT</span></div><div class="roster-members"><article class="roster-card"><div class="portrait-placeholder member-portrait"><img loading="lazy" decoding="async" src="member-le.jpg" alt="团员乐的头像"></div><div class="member-info"><small>团员 · MEMBER</small><h3>乐</h3><div class="member-intro"><small>介绍 · INTRODUCTION</small><p>重庆市梁平中学高2028届学生<br>独断万古的荒天帝<br>九龙拉棺的归客<br>镇压宇宙的叶天帝<br>莫欺少年的逆袭者<br>万火臣服的炎帝</p></div><div class="member-duties"><small>职责 · DUTIES</small><p>爆金币</p></div></div></article><article class="roster-card"><div class="portrait-placeholder member-portrait"><img loading="lazy" decoding="async" src="member-zha.jpg" alt="团员猹的头像"></div><div class="member-info"><small>团员 · MEMBER</small><h3>猹</h3><div class="member-intro"><small>介绍 · INTRODUCTION</small><p>重庆市梁平中学高2027届学生<br>灰雾之上的神秘主宰<br>执掌好运的黄黑之王<br>以炼道成尊的魔修<br>人族的第十一位尊者<br>大荒走出的少年</p></div><div class="member-duties"><small>职责 · DUTIES</small><p>爆金币</p></div></div></article></div></section>
     <section class="journal section" id="journal"><div class="section-head"><div><div class="section-kicker">03 / THE JOURNAL</div><h2>组织动态 <span>·</span></h2></div><a class="under-link" href="#contact">全部文章 <span>↗</span></a></div><div class="filters"><button class="active">全部动态 <small>03</small></button><button>组织公告</button><button>活动记录</button><button>成员故事</button></div>
       <div class="articles">
-        <article class="feature-card"><div class="card-visual visual-onepiece"><img src="journal-pinned-onepiece.jpg" alt="海贼王标志与黄昏海岸的画面"><span class="visual-caption">OOC · FIELD NOTES</span></div><div class="article-meta">组织公告 <i>·</i> 2026.12.12 <span>置顶</span></div><h3>盟约骑士团组织官方网站正式启程</h3><p>欢迎来到 OOC 的线上据点。这里将记录我们的组织动态、共同理念与每一个值得珍藏的时刻。</p><a href="#contact" aria-label="阅读文章">阅读文章 <span>↗</span></a></article>
+        <article class="feature-card"><div class="card-visual visual-onepiece"><img loading="lazy" decoding="async" src="journal-pinned-onepiece.jpg" alt="海贼王标志与黄昏海岸的画面"><span class="visual-caption">OOC · FIELD NOTES</span></div><div class="article-meta">组织公告 <i>·</i> 2026.12.12 <span>置顶</span></div><h3>盟约骑士团组织官方网站正式启程</h3><p>欢迎来到 OOC 的线上据点。这里将记录我们的组织动态、共同理念与每一个值得珍藏的时刻。</p><a href="#contact" aria-label="阅读文章">阅读文章 <span>↗</span></a></article>
         <article class="article-card"><div class="card-visual visual-cream"><span class="large-letter">O</span><span class="visual-caption">A SHARED PURPOSE</span></div><div class="article-meta">组织理念 <i>·</i> 持续更新</div><h3>我们为何以盟约为名</h3><p>关于 OOC 的起点、信念，以及我们选择同行的理由。</p><a href="#values" aria-label="了解组织理念">了解更多 <span>↗</span></a></article>
         <article class="article-card"><div class="card-visual visual-dark"><span class="orbit">✦</span><span class="visual-caption">PEOPLE OF OOC</span></div><div class="article-meta">成员故事 <i>·</i> 即将发布</div><h3>每一份守望，都让我们更坚定</h3><p>认识组织成员，听听那些让我们彼此连接的故事。</p><a href="#contact" aria-label="敬请期待">敬请期待 <span>↗</span></a></article>
       </div>
@@ -493,12 +501,18 @@
     (() => {
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const progress = document.querySelector('.scroll-progress');
-      let progressPending = false;
+      let progressPending = false, maxScroll = 0, lastAmount = -1;
       const updateProgress = () => {
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        const amount = maxScroll > 0 ? window.scrollY / maxScroll : 0;
-        progress.style.transform = `scaleX(${Math.min(1, Math.max(0, amount))})`;
+        const amount = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+        if (amount !== lastAmount) {
+          progress.style.transform = `scaleX(${amount})`;
+          lastAmount = amount;
+        }
         progressPending = false;
+      };
+      const measureProgress = () => {
+        maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        updateProgress();
       };
       window.addEventListener('scroll', () => {
         if (!progressPending) {
@@ -506,7 +520,11 @@
           window.requestAnimationFrame(updateProgress);
         }
       }, { passive: true });
-      updateProgress();
+      window.addEventListener('resize', measureProgress, {passive: true});
+      window.addEventListener('load', measureProgress, {once: true});
+      window.addEventListener('pageshow', measureProgress);
+      if ('ResizeObserver' in window) new ResizeObserver(measureProgress).observe(document.body);
+      measureProgress();
       if (reduceMotion || !('IntersectionObserver' in window)) return;
       const heroParts = document.querySelectorAll('.eyebrow, .hero-copy h1, .hero-copy .intro, .hero-actions');
       heroParts.forEach((item, index) => {
@@ -584,6 +602,7 @@
   </script>
 </body>
 </html>
+
 
 
 

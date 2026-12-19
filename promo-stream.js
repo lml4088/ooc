@@ -22,6 +22,7 @@
       clearTimeout(timer);
       video.removeEventListener('timeupdate', pump);
       video.removeEventListener('playing', pump);
+      video.removeEventListener('play', pump);
       video.removeEventListener('error', mediaError);
       video.removeAttribute('src');
       video.load();
@@ -72,7 +73,8 @@
       busy = true;
       try {
         const end = () => buffer.buffered.length ? buffer.buffered.end(buffer.buffered.length - 1) : 0;
-        while (!stopped && next < files.length && end() - video.currentTime < 18) {
+        while (!stopped && next < files.length &&
+               (!video.paused || video.readyState < 2) && end() - video.currentTime < 18) {
           await append(await get(files[next]));
           next++;
         }
@@ -100,6 +102,7 @@
           await append(await get('promo-init.mp4'));
           video.addEventListener('timeupdate', pump);
           video.addEventListener('playing', pump);
+          video.addEventListener('play', pump);
           await pump();
         } catch (_) { fallback(); }
       }, {once: true});
@@ -107,3 +110,4 @@
     } catch (_) { fallback(); }
   };
 })();
+
