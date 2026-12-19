@@ -1,6 +1,6 @@
 (() => {
   const base = new URL('promo-media/', document.baseURI);
-  const files = Array.from({length: 13}, (_, i) =>
+  const files = Array.from({length: 62}, (_, i) =>
     'promo-' + String(i).padStart(3, '0') + '.m4s');
   const mime = 'video/mp4; codecs="avc1.640028,mp4a.40.2"';
 
@@ -58,8 +58,7 @@
       finally { busy = false; }
     }
 
-    const safari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
-    if ((safari && nativeHls()) || !window.MediaSource || !MediaSource.isTypeSupported(mime)) {
+    if (!window.MediaSource || !MediaSource.isTypeSupported(mime)) {
       fallback();
       return;
     }
