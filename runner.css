@@ -1,0 +1,48 @@
+*{box-sizing:border-box}
+body{margin:0;background:#101012;color:#f4efe8;font-family:system-ui,"Microsoft YaHei",sans-serif;min-height:100vh}
+header{height:72px;border-bottom:1px solid #393236;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,20px)}
+a{color:inherit;text-decoration:none}
+header a:first-child{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.12em}
+header img{width:30px;height:42px;object-fit:contain}
+header a:last-child,.help,.subtitle{color:#c1b6b1}
+main{max-width:1080px;margin:auto;padding:clamp(28px,6vw,80px) 20px}
+.back-home-top{display:inline-flex;gap:14px;align-items:center;margin:0 0 30px;padding:11px 15px;border:1px solid rgba(220,190,119,.42);color:#ead59e;background:rgba(255,255,255,.035);font-size:12px;transition:background .2s,border-color .2s}
+.back-home-top:hover{background:rgba(255,255,255,.09);border-color:#d4b45e}
+.kicker,small{color:#d8b47e;font-size:12px;letter-spacing:.18em;font-weight:700}
+h1{font-family:Georgia,"Microsoft YaHei",serif;font-size:clamp(38px,7vw,76px);margin:8px 0}
+.subtitle{margin:0 0 28px}
+.game{border:1px solid #514043;border-radius:12px;overflow:hidden;background:#191518;box-shadow:0 16px 60px #0006}
+.hud,.controls{display:flex;align-items:center;gap:16px;padding:14px 18px;flex-wrap:wrap}
+.hud{justify-content:space-between;color:#c9bcb4;font-size:14px}
+.hud b{color:#fff;font-variant-numeric:tabular-nums}
+.stage{position:relative;background:#181318}
+canvas{display:block;width:100%;height:auto;touch-action:none}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#0b080b88}
+.overlay[hidden]{display:none}
+.panel{text-align:center;padding:16px 24px;background:#171116e8;border:1px solid #82665b;border-radius:10px}
+.panel h2{margin:6px 0;font-size:clamp(22px,4vw,40px)}
+.panel p{margin:4px 0 12px;color:#d3c4bb;font-size:14px}
+button{cursor:pointer;border:1px solid #765b56;border-radius:7px;background:#2a2023;color:#fff;padding:10px 18px;font:inherit;touch-action:manipulation}
+button:hover{background:#493036}
+button:focus-visible,a:focus-visible{outline:2px solid #e9c185;outline-offset:3px}
+#start{background:#8e2433;border-color:#bf5964}
+.controls button{flex:1}
+.help{font-size:14px;line-height:1.7}
+@media(max-width:520px){.panel{padding:7px 12px}.panel p{font-size:11px;margin:2px 0 5px}.panel small{font-size:9px}.panel button{padding:5px 12px;font-size:13px}.hud,.controls{padding:10px;gap:8px}.controls button{padding:9px 5px}}
+body{background:#f3f0e9;color:#171615}
+.arcade-main{max-width:none;margin:0;padding:clamp(64px,9vw,112px) max(8vw,calc((100vw - 1040px)/2))}
+.arcade-panel{margin:0}
+.arcade-panel .game{margin-top:24px;color:#f4efe8}
+.arcade-panel .help{color:#625d56;margin:18px 0 0}
+.arcade-main .back-home-top{display:inline-flex;border-bottom:1px solid rgba(220,190,119,.42);margin:0 0 30px}
+.arcade-main .controls button,.arcade-main #start{color:#fff}
+@media(max-width:760px){.arcade-main{padding:64px 7vw;background:linear-gradient(180deg,#111011 0,#111011 300px,#f3f0e9 300px)}.arcade-panel{padding:30px 22px}.arcade-main .covenant-heading{margin-bottom:28px}}
+.arcade-main{padding-left:max(1vw,calc((100vw - 1920px)/2));padding-right:max(1vw,calc((100vw - 1920px)/2))}
+.arcade-main .arcade-panel{padding:clamp(16px,2vw,32px)}
+.arcade-panel .game{width:100%}
+.asset-credit{font-size:11px;color:#746b61;line-height:1.6;margin:8px 0 0}
+.asset-credit a{color:#8c2535;text-decoration:underline}
+@media(max-width:760px){
+  .arcade-main{padding-left:3vw;padding-right:3vw}
+  .arcade-main .arcade-panel{padding:12px}
+}

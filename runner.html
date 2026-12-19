@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0c"><title>盟约之路 — OOC</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="refinements.css">
+<style>
+    body{background:#f3f0e9}
+    .covenant-main{min-height:calc(100vh - 160px);padding:clamp(64px,9vw,112px) max(8vw,calc((100vw - 1040px)/2));background:linear-gradient(180deg,#111011 0,#111011 330px,#f3f0e9 330px)}
+    .covenant-heading{color:#f6f3ed;margin-bottom:35px}.covenant-heading .section-kicker{color:#d2ad5c}.covenant-heading h1{font-size:clamp(42px,6vw,68px);margin:20px 0 12px;line-height:1.2}.covenant-heading p{font-size:13px;color:#b5afa6;letter-spacing:.08em}
+    .charter{position:relative;background:#fbfaf6;border:1px solid #d9d2c7;box-shadow:0 22px 55px rgba(28,22,18,.1);padding:clamp(28px,6vw,72px)}
+    .charter:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#9c1729,#e2bd69,#9c1729)}
+    .charter-label{font:10px Cinzel,serif;color:#a51c30;letter-spacing:.25em}.charter ol{list-style:none;padding:0;margin:30px 0 0;counter-reset:charter}
+    .charter li{display:grid;grid-template-columns:100px 1fr;gap:22px;padding:26px 0;border-top:1px solid #ded8ce;counter-increment:charter;transition:background .28s,transform .28s,padding .28s}.charter li:hover{background:rgba(180,142,63,.055);transform:translateX(4px);padding-left:8px}
+    .charter li>span{font:12px Cinzel,serif;color:#a51c30;letter-spacing:.08em;padding-top:7px}.charter h2{font-size:22px;margin:0 0 10px;font-weight:600}.charter p{font-size:14px;line-height:2;color:#625d56;margin:0;max-width:680px}
+    .charter-foot{border-top:1px solid #ded8ce;padding-top:22px;margin-top:8px;color:#8c857c;font-size:11px;letter-spacing:.08em}
+    .back-home{display:inline-flex;gap:14px;align-items:center;color:#a51c30;font-size:12px;margin-top:30px;border-bottom:1px solid #c9b5a9;padding-bottom:9px}
+    .covenant-nav-current{color:#fff!important}.covenant-nav-current:after{right:0!important}
+    @keyframes charter-enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    .covenant-heading .section-kicker,.covenant-heading h1,.covenant-heading p{animation:charter-enter .65s cubic-bezier(.2,.7,.2,1) both}
+    .covenant-heading h1{animation-delay:.1s}.covenant-heading p{animation-delay:.2s}
+    .back-home-top{animation:charter-enter .6s ease both}
+    .charter{animation:charter-enter .8s cubic-bezier(.2,.7,.2,1) .22s both}
+    .charter li:hover p{color:#48423c}
+    .motion-ready .charter li{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1),background .28s,padding .28s}
+    .motion-ready .charter li.is-visible{opacity:1;transform:translateY(0)}
+    .motion-ready .charter li.is-visible:hover{transform:translate(4px,0)}
+    .charter-foot{transition:color .25s}.charter-foot:hover{color:#a51c30}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+    @media(max-width:760px){.covenant-main{padding:64px 7vw;background:linear-gradient(180deg,#111011 0,#111011 300px,#f3f0e9 300px)}.covenant-heading{margin-bottom:28px}.charter{padding:30px 22px}.charter li{grid-template-columns:1fr;gap:5px;padding:22px 0}.charter li>span{padding-top:0}.charter h2{font-size:19px}.charter p{font-size:13px}}
+  .back-home-top{margin:0 0 30px;padding:11px 15px;border:1px solid rgba(220,190,119,.42);color:#ead59e;background:rgba(255,255,255,.035);transition:background .2s,border-color .2s}.back-home-top:hover{background:rgba(255,255,255,.09);border-color:#d4b45e}
+    .settings-trigger{appearance:none;font:inherit;line-height:1;background:transparent;color:#fff;cursor:pointer}
+    .settings-trigger span{margin-left:7px;font-size:12px;color:#c9a962}
+    .settings-panel[hidden]{display:none!important}
+    .settings-panel{position:absolute;top:calc(100% + 10px);right:max(6vw,calc((100vw - 1320px)/2));z-index:60;width:min(360px,calc(100vw - 32px));padding:22px 23px 18px;background:rgba(20,19,18,.98);border:1px solid rgba(210,179,107,.32);box-shadow:0 18px 60px rgba(0,0,0,.48);backdrop-filter:blur(18px);color:#eeeae2;text-align:left}
+    .settings-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding-bottom:17px;border-bottom:1px solid rgba(255,255,255,.1)}
+    .settings-head small{font:8px Cinzel,Georgia,serif;letter-spacing:.22em;color:#c9a962}
+    .settings-head h2{margin:7px 0 0;font-size:18px;font-weight:500;letter-spacing:.08em;color:#f2eee6}
+    .settings-close{width:30px;height:30px;border:1px solid rgba(255,255,255,.13);background:transparent;color:#c9c2b7;font-size:21px;line-height:1;cursor:pointer}
+    .settings-item{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 0 15px}
+    .settings-copy{display:flex;flex-direction:column;gap:7px;min-width:0}
+    .settings-copy strong{font-size:13px;font-weight:500;letter-spacing:.04em;color:#f3efe8}
+    .settings-copy small{font-size:10px;line-height:1.65;color:#a9a39a}
+    .settings-switch{position:relative;flex:none;width:42px;height:24px;cursor:pointer}
+    .settings-switch input{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+    .settings-track{position:absolute;inset:0;border:1px solid #605a53;border-radius:20px;background:#343230;transition:background .25s,border-color .25s}
+    .settings-track i{position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#c5beb2;transition:transform .25s cubic-bezier(.2,.7,.2,1),background .25s}
+    .settings-switch input:checked+.settings-track{border-color:#c9a65b;background:#8d1b2c}
+    .settings-switch input:checked+.settings-track i{transform:translateX(18px);background:#fff1c9}
+    .settings-switch input:focus-visible+.settings-track{outline:2px solid #efd48f;outline-offset:3px}
+    .settings-status{min-height:16px;margin:0;color:#c9a962;font-size:10px;line-height:1.6}
+    @media(max-width:760px){.settings-panel{right:5vw;width:min(340px,90vw);padding:19px 18px 15px}}
+</style>
+<link rel="stylesheet" href="runner.css"><script src="runner.js" defer></script>
+</head><body id="top">
+<header class="topbar">
+    <span class="scroll-progress" aria-hidden="true"></span>
+    <a class="brand" href="index.html#home" aria-label="OOC 首页"><img src="logo.jpg" alt=""><span>OOC</span></a>
+    <nav aria-label="主导航"><a href="index.html#about">关于我们</a><a href="index.html#roster">组织成员</a><a href="index.html#journal">组织动态</a><a href="index.html#values">组织理念</a><a href="covenant.html">组织公约</a><a class="covenant-nav-current" aria-current="page" href="runner.html">盟约之路</a><button class="nav-cta settings-trigger" id="settings-trigger" type="button" aria-expanded="false" aria-controls="settings-panel">设置 <span>⚙</span></button></nav>
+    <div class="settings-panel" id="settings-panel" role="dialog" aria-labelledby="settings-title" hidden>
+      <div class="settings-head"><div><small>OOC / PREFERENCES</small><h2 id="settings-title">网站设置</h2></div><button class="settings-close" type="button" aria-label="关闭设置">×</button></div>
+      <div class="settings-item"><div class="settings-copy"><strong>开屏动画</strong><small>每个浏览标签页只播放一次。</small><small>关闭后，此设备后续访问时不再播放。</small></div><label class="settings-switch"><input id="opening-enabled" type="checkbox" role="switch" aria-label="开启开屏动画"><span class="settings-track" aria-hidden="true"><i></i></span></label></div>
+      <p class="settings-status" id="settings-status" aria-live="polite"></p>
+    </div>
+  </header>
+<main class="covenant-main arcade-main">
+  <a class="back-home back-home-top" href="index.html#home"><span>←</span> 返回首页</a>
+  <div class="covenant-heading"><div class="section-kicker">OOC / THE COVENANT ROAD</div><h1>盟约之路</h1><p>穿过古老的圣堂长廊，拾取盟约印记，继续前行。</p></div>
+  <article class="charter arcade-panel">
+    <div class="charter-label">THE COVENANT · 盟约骑士团组织</div>
+<section class="game" aria-label="盟约之路跑酷游戏">
+      <div class="hud"><span>距离 <b id="distance">0</b> m</span><span>印记 <b id="coins">0</b></span><span>最佳 <b id="best">0</b> m</span></div>
+      <div class="stage">
+        <canvas id="scene" width="960" height="400" aria-label="骑士跑酷场景"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="panel"><small>THE COVENANT</small><h2 id="message">踏上旅途</h2><p id="hint">跳过石阶，滑过低矮拱梁。</p><button id="start">开始游戏</button></div>
+        </div>
+      </div>
+      <div class="controls"><button id="jump">跳跃 Space</button><button id="slide">滑行 Shift</button><button id="pause">暂停</button></div>
+    </section><p class="help">键盘使用空格键跳跃，Shift 下蹲，P 暂停。触屏轻点场景跳跃，向下滑动下蹲，也可使用下方按钮。</p>
+    <p class="asset-credit">骑士角色 · OOC 原创绘制<br>场景石材 · Poly Haven · CC0 · <a href="https://github.com/zuujis-cc0/polyhaven-textures-stone-4" target="_blank" rel="noopener">GitHub 素材目录 ↗</a></p>
+  </article>
+</main>
+<footer><a class="footer-brand" href="index.html#home">OOC <span>ORDER OF THE COVENANT</span></a><span>盟约骑士团组织</span><span>© 2026 OOC · ALL RIGHTS RESERVED</span><a href="#top">返回顶部 ↑</a></footer><script>
+    (() => {
+      const preferenceKey = 'ooc-opening-animation';
+      const trigger = document.getElementById('settings-trigger');
+      const panel = document.getElementById('settings-panel');
+      const closeButton = panel.querySelector('.settings-close');
+      const toggle = document.getElementById('opening-enabled');
+      const status = document.getElementById('settings-status');
+      const readPreference = () => {
+        try { return window.localStorage.getItem(preferenceKey) !== 'off'; }
+        catch (_) {
+          try { return window.sessionStorage.getItem(`${preferenceKey}-fallback`) !== 'off'; }
+          catch (_) { return true; }
+        }
+      };
+      const savePreference = enabled => {
+        try { window.localStorage.setItem(preferenceKey, enabled ? 'on' : 'off'); }
+        catch (_) {
+          try { window.sessionStorage.setItem(`${preferenceKey}-fallback`, enabled ? 'on' : 'off'); }
+          catch (_) {}
+        }
+      };
+      const setOpen = open => {
+        panel.hidden = !open;
+        trigger.setAttribute('aria-expanded', String(open));
+        if (open) toggle.focus();
+      };
+      toggle.checked = readPreference();
+      status.textContent = toggle.checked
+        ? '已开启：本标签页只播放一次。'
+        : '已关闭：之后访问也不再播放。';
+      trigger.addEventListener('click', () => setOpen(panel.hidden));
+      closeButton.addEventListener('click', () => {
+        setOpen(false);
+        trigger.focus();
+      });
+      toggle.addEventListener('change', () => {
+        savePreference(toggle.checked);
+        status.textContent = toggle.checked
+          ? '已开启：每个标签页首次进入时播放一次。'
+          : '已关闭：下次访问时不再播放开屏动画。';
+      });
+      document.addEventListener('pointerdown', event => {
+        if (!panel.hidden && !panel.contains(event.target) && !trigger.contains(event.target)) setOpen(false);
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !panel.hidden) {
+          setOpen(false);
+          trigger.focus();
+        }
+      });
+    })();
+  </script></body></html>
